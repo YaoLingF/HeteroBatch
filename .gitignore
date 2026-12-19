@@ -4,6 +4,10 @@
 !/.gitattributes
 !/README.md
 !/REPRODUCE.md
+!/docs/
+!/docs/README.md
+!/docs/README.zh-CN.md
+!/docs/REPRODUCE.en.md
 !/THIRD_PARTY_NOTICES.txt
 !/requirements.txt
 !/pyproject.toml

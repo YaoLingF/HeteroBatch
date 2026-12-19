@@ -1,23 +1,23 @@
 # HeteroBatch
 
-**Asynchronous Sampling and Feature Delivery for Single-GPU GNN Training**
+**English** · [简体中文](docs/README.zh-CN.md)　|　[Reproduction guide](docs/REPRODUCE.en.md) · [Repository map](docs/README.md)
 
-HeteroBatch trains sampled graph neural networks when the graph and feature table live in host memory. It prepares several mini-batches concurrently and updates model parameters in the original batch order. The runtime can assign an entire sampling job to one processor while splitting its feature reads between the CPU and GPU.
+**Asynchronous sampling and feature delivery for single-GPU GNN training**
 
-[Reproduction guide / 中文复现指南](REPRODUCE.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)
+HeteroBatch trains GraphSAGE, GCN and single-head GAT on graphs whose topology and node features reside in host memory. It makes two scheduling decisions at different scales. One device samples the neighbors for a whole mini-batch. The CPU and GPU can then split the feature reads for that batch, row by row.
 
-## How a batch moves through the system
+## Where to start
 
-1. **Sample neighbors.** CPU workers prefetch adjacency lists and assign local node IDs. The first visit to a node also records static-cache membership. This avoids a second pass over the input IDs. The alternative GPU sampler accesses host adjacency through UVA and a cached prefix.
-2. **Fetch features.** The GPU reads resident rows from device memory. For the remaining rows, the CPU can gather into pinned buffers for DMA, or the GPU can read host memory directly. Routing considers which side already holds the node IDs.
-3. **Reuse rows.** CPU sampling can share random keys within a short window. A count of outstanding references from prepared batches guides dynamic cache admission. Cache writes respect the first layer's read dependencies.
-4. **Train in order.** A bounded pool of batch slots supports out-of-order readiness. GraphSAGE can aggregate directly from multiple feature sources. GCN can normalize an exclusively owned input in place. Single-head GAT can fuse edge scoring and normalization.
+| Goal | Start here |
+| --- | --- |
+| Check the scheduling logic on a CPU | Run the two commands below after cloning |
+| Train one model | [Set up the CUDA backend](docs/REPRODUCE.en.md#environment) and [prepare a graph](docs/REPRODUCE.en.md#data) |
+| Compare policies or operators | [Run controlled comparisons](docs/REPRODUCE.en.md#comparisons) |
+| Compare external systems or fanouts | [Check the additional dependencies](docs/REPRODUCE.en.md#baselines) |
 
-An optional PPO controller adjusts sampling shares, feature routing and CPU thread quotas. The controller observes resource limits and pipeline state. Its feedback uses the tail of each control window to reduce contamination from previously dispatched work. Faster steady-state training, controller adaptation, cache reuse and peak memory are measured separately.
+## Quick check without graph data
 
-## Quick start without a dataset
-
-Run from the checkout with Python, NumPy and PyTorch. These checks exercise action selection, replay, trajectory construction and online updates on the CPU.
+Use Bash with Python, NumPy and PyTorch already available. CPU-only PyTorch works for these checks. If you already have a checkout, start in its root and skip the first two lines.
 
 ```bash
 git clone https://github.com/YaoLingF/HeteroBatch.git
@@ -27,25 +27,27 @@ python -B checks/shared_policy.py
 python -B checks/trajectory_policy.py
 ```
 
-Both checks should print JSON containing `"status": "passed"`. With DGL installed, `python -B checks/block_models.py` also exercises all three model adapters on in-memory blocks.
+Each script should print JSON with `"status": "passed"`. The checks cover scheduling actions, trajectory replay and policy updates. With DGL installed, `python -B checks/block_models.py` also checks the three classifiers on small in-memory graphs.
 
-## Source map
+## How the runtime works
 
-| Path | Purpose |
+1. **Prepare batches concurrently.** CPU workers prefetch adjacency lists and check static cache membership while assigning local node IDs. The GPU sampler can use a cached adjacency prefix and read the remaining topology from host memory. A bounded slot pool lets batches become ready out of order while preserving the order of model updates.
+2. **Route feature reads.** For rows outside the static GPU cache, the CPU can gather features into pinned buffers for DMA transfer, or the GPU can read host memory through unified virtual addressing (UVA). Routing considers which processor already holds the node IDs.
+3. **Reuse features across batches.** CPU sampling can share random keys across a short window. Outstanding references from batches already sampled guide dynamic cache admission. The timing of cache writes depends on when the first layer finishes reading the original values.
+4. **Reduce model-specific overhead.** GraphSAGE can aggregate features directly from several sources. GCN can normalize an exclusively owned input in place. Single-head GAT can fuse edge scoring and normalization while retaining the native weighted aggregation.
+
+The optional proximal policy optimization (PPO) controller adjusts sampling shares, feature routing and CPU thread quotas as resources change. It keeps outstanding work in flight and uses completion intervals late in each control window to evaluate the new allocation.
+
+## Entry points
+
+| Command | Use |
 | --- | --- |
-| [joint.py](joint.py) | Combined training with online scheduling, feature reuse and model-specific operators |
-| [adaptive.py](adaptive.py) | Compare scheduling policies on a controlled CPU and cache trace |
-| [chapters.py](chapters.py) | Fixed-supply comparisons for cache policies, operators and model quality |
-| [sampling](thesisgnn/sampling) · [runtime](thesisgnn/runtime) | Sampling backends, batch queues, stream ordering and slot lifetimes |
-| [supply](thesisgnn/supply) · [scheduling](thesisgnn/scheduling) | Data routing, cache partitions, resource-aware controllers |
-| [compute](thesisgnn/compute) · [kernels](thesisgnn/kernels) | PyTorch integration and JIT-compiled C++/CUDA kernels |
-| [scripts](scripts) · [experiments](experiments) | Input preparation, build tools, experiment protocols and summarizers |
-| [checks](checks) · [configs](configs) | Focused checks and example resource schedules |
+| [joint.py](joint.py) | Train with online scheduling, feature reuse and model-specific operators |
+| [adaptive.py](adaptive.py) | Compare controllers under the same CPU and feature-cache schedule |
+| [chapters.py](chapters.py) | Hold data delivery fixed and compare caching, operators or model quality |
 
-The internal Python package retains the name `thesisgnn`. Run from the source checkout so that the launchers can locate native sources and build metadata.
+Run from the repository root. The launchers use the `thesisgnn` package and locate native sources relative to the checkout. The [repository map](docs/README.md) traces these dependencies.
 
-## Scope
+Full training requires Linux, 16 available logical CPUs, an NVIDIA GPU and [custom DGL](https://github.com/initzhang/dc_dgl/tree/mix). The standard DGL package lacks the cached sampler used by the training commands. The [guide](docs/REPRODUCE.en.md) separates CPU checks from the GPU steps and documents what has been verified.
 
-Full training targets Linux, 16 available logical CPUs, an NVIDIA GPU and a CUDA-enabled [custom DGL backend](https://github.com/initzhang/dc_dgl/tree/mix). Standard DGL alone lacks the cached sampler used by the training entry points. The [guide](REPRODUCE.md) covers building the backend, preparing Twitter-2010, running a short diagnostic, launching the experiment suites and interpreting their output.
-
-This is a source release. Datasets, checkpoints, compiled libraries, raw measurements and manuscripts are excluded. The DGL classifier wrappers were reimplemented using standard layers for this release. Benchmark replication requires locally prepared inputs and dependencies. Exact parity with earlier runs has not been verified.
+This source release excludes datasets, weights, binaries, raw measurements and manuscripts. The model wrappers use standard DGL layers. See [third-party notices](THIRD_PARTY_NOTICES.txt) for attribution and implementation differences.
