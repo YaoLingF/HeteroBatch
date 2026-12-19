@@ -1,0 +1,21 @@
+{
+  "name": "Prospective four physical CPU/cache corners; includes actual zero feature cache; no offline profiling",
+  "phases": [
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 2,
+      "feature_gib": 0
+    },
+    {
+      "cores": 14,
+      "feature_gib": 0
+    },
+    {
+      "cores": 2,
+      "feature_gib": 12
+    }
+  ]
+}

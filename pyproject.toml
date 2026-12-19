@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69.5", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thesisgnn"
+version = "0.1.0"
+description = "Research implementation of heterogeneous sampled GNN training"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+include = ["thesisgnn*"]
+
+[tool.setuptools.package-data]
+"thesisgnn.kernels" = ["*.cpp", "*.cu", "*.h"]

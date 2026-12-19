@@ -1,0 +1,9 @@
+# Install the CUDA-enabled PyTorch wheel and custom DGL separately (README).
+numpy==1.26.4
+scipy==1.13.1
+psutil==5.9.8
+packaging==24.2
+ninja==1.11.1.1
+setuptools==69.5.1
+wheel==0.43.0
+pybind11==2.13.6

@@ -1,0 +1,9 @@
+{
+  "name": "development-only physical-cache integration smoke",
+  "phases": [
+    {"cores": 14, "feature_gib": 4},
+    {"cores": 4, "feature_gib": 1},
+    {"cores": 10, "feature_gib": 3},
+    {"cores": 3, "feature_gib": 2}
+  ]
+}

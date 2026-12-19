@@ -1,0 +1,165 @@
+{
+  "name": "Cold-start resource revisits; all40 useful epochs count, no offline fitting or excluded learning phase",
+  "phases": [
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 2
+    },
+    {
+      "cores": 14,
+      "feature_gib": 2
+    },
+    {
+      "cores": 2,
+      "feature_gib": 2
+    },
+    {
+      "cores": 8,
+      "feature_gib": 6
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 3,
+      "feature_gib": 3
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 2
+    },
+    {
+      "cores": 14,
+      "feature_gib": 2
+    },
+    {
+      "cores": 2,
+      "feature_gib": 2
+    },
+    {
+      "cores": 8,
+      "feature_gib": 6
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 3,
+      "feature_gib": 3
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 2
+    },
+    {
+      "cores": 14,
+      "feature_gib": 2
+    },
+    {
+      "cores": 2,
+      "feature_gib": 2
+    },
+    {
+      "cores": 8,
+      "feature_gib": 6
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 3,
+      "feature_gib": 3
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 2
+    },
+    {
+      "cores": 14,
+      "feature_gib": 2
+    },
+    {
+      "cores": 2,
+      "feature_gib": 2
+    },
+    {
+      "cores": 8,
+      "feature_gib": 6
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 3,
+      "feature_gib": 3
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 12
+    },
+    {
+      "cores": 4,
+      "feature_gib": 2
+    },
+    {
+      "cores": 14,
+      "feature_gib": 2
+    },
+    {
+      "cores": 2,
+      "feature_gib": 2
+    },
+    {
+      "cores": 8,
+      "feature_gib": 6
+    },
+    {
+      "cores": 14,
+      "feature_gib": 12
+    },
+    {
+      "cores": 3,
+      "feature_gib": 3
+    }
+  ]
+}

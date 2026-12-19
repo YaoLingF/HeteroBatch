@@ -1,0 +1,27 @@
+HeteroBatch | Dependency and attribution notes
+
+DGL and DLPack
+The Cython FFI subset in third_party/dgl_ffi retains DGL and DLPack
+copyright notices and licenses. See LICENSE-dgl.txt and LICENSE-dlpack.txt
+in that directory. The custom DGL library and its GPU adjacency-cache sampler
+are external dependencies from the MorphGL/DUCATI research stack.
+
+Model adapters
+The original experiments used model wrappers derived from MorphGL. Those
+files are excluded. This release constructs the three networks directly
+from DGL operators in thesisgnn/models/blocks.py. The adapters target the
+same layer types and checkpoint layout. A small CPU comparison used identical
+weights, blocks and random seeds. It did not test GPU runtime equivalence.
+
+FuseGNN
+third_party/fusegnn_gat contains the upstream kernel, minimal header,
+AUTHORS, LICENSE and UPSTREAM.json from
+https://github.com/yandex-research/On-Efficient-Scaling-Of-GNNs
+at e26d564701c64545ae6eef6b44b2fc95dc36a93e.
+thesisgnn/kernels/fusegnn_normalizer.cu adapts its normalization to sampled
+blocks. Changes cover the implicit self term, empty rows and grids, the
+derivative at zero and the caller's CUDA stream. This is a component
+comparison and does not implement the full upstream system.
+
+External frameworks, graph datasets and benchmark implementations remain
+subject to their own terms. This notice does not relicense upstream work.

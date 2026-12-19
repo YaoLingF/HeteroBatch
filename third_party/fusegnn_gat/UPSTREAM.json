@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/yandex-research/On-Efficient-Scaling-Of-GNNs",
+  "commit": "e26d564701c64545ae6eef6b44b2fc95dc36a93e",
+  "component": "FuseGNN original-GAT GAS/GAR normalization reference, not the complete IO-Aware model or an author-tuned sampled-GAT baseline",
+  "license": "BSD-3-Clause as included in this checkout",
+  "files": [
+    {
+      "upstream_path": "LICENSE",
+      "vendored_path": "LICENSE",
+      "sha256": "83687d4644a596ce1509be9ea4b3ccbd59b011e78b561524d6391edc43b4754b"
+    },
+    {
+      "upstream_path": "AUTHORS",
+      "vendored_path": "AUTHORS",
+      "sha256": "5e4908feb35d25d6b94184d289363332e539a165467b716890a255b57798a882"
+    },
+    {
+      "upstream_path": "src/backends/fusegnn_backend/cuda/gat_kernel.cu",
+      "vendored_path": "original_gat_kernel.cu",
+      "sha256": "176dabbc89093651a7e6bf5547a19dcdaa15376840cbcb6d2164336bc7b01199"
+    },
+    {
+      "upstream_path": "src/backends/fusegnn_backend/cuda/torch_minimal.h",
+      "vendored_path": "torch_minimal.h",
+      "sha256": "e873ed5fcf387cc973ccbe68d757648b6fd2ac47712fe1dc156e07108cea7c2b"
+    }
+  ]
+}

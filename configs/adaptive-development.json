@@ -1,0 +1,13 @@
+{
+  "name": "development crossed resource trace; no holdout claim",
+  "phases": [
+    {"cores": 14, "feature_gib": 12},
+    {"cores": 4, "feature_gib": 12},
+    {"cores": 4, "feature_gib": 2},
+    {"cores": 14, "feature_gib": 2},
+    {"cores": 2, "feature_gib": 2},
+    {"cores": 8, "feature_gib": 6},
+    {"cores": 14, "feature_gib": 12},
+    {"cores": 3, "feature_gib": 3}
+  ]
+}
